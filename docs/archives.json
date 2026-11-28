@@ -1,0 +1,57 @@
+{
+  "timezone": "America/Chicago",
+  "timestamp_label": "UTC interval start for the Central operating calendar",
+  "price_units": "USD/MWh",
+  "da_alignment": "Each hourly settlement point price applies to four RT quarters",
+  "rows": 315648,
+  "archives": [
+    {
+      "operating_year": 2023,
+      "market": "da",
+      "document_id": "969803138",
+      "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP4-180-ER",
+      "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=969803138",
+      "sha256": "dd704eeeb794ba1d1ebfc52acdec55836a0409283ff8357e3561b555f0d94d79"
+    },
+    {
+      "operating_year": 2023,
+      "market": "rt",
+      "document_id": "969805139",
+      "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER",
+      "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=969805139",
+      "sha256": "e22179bf7efe1b7f6ac25f8757e97d8d11c27de3638523da4166727f5d5652cb"
+    },
+    {
+      "operating_year": 2024,
+      "market": "da",
+      "document_id": "1065468714",
+      "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP4-180-ER",
+      "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1065468714",
+      "sha256": "b9fd0b9aa9ec83376c6385c91416174857ca6ba556c6df08e942a2f98b89af65"
+    },
+    {
+      "operating_year": 2024,
+      "market": "rt",
+      "document_id": "1065471230",
+      "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER",
+      "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1065471230",
+      "sha256": "cffa1d6011ca8272af9ba3ba0d0afa397d728ea4ce8d05abe96fe3fe6662adac"
+    },
+    {
+      "operating_year": 2025,
+      "market": "da",
+      "document_id": "1177667469",
+      "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP4-180-ER",
+      "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1177667469",
+      "sha256": "30df71ebb306bbe8c6cc075598d2e5bd47079b8ab9e0442979f3331353618320"
+    },
+    {
+      "operating_year": 2025,
+      "market": "rt",
+      "document_id": "1177737535",
+      "product_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER",
+      "download_url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1177737535",
+      "sha256": "522a26678575b93bbc7e2c040760eead52c4aae484e0f353c603d5b1a0378faa"
+    }
+  ]
+}
