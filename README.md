@@ -1,8 +1,12 @@
 # ERCOT battery arbitrage
 
-How much does committing energy day-ahead add once a battery can replan in real time? This backtest compares four dispatch policies for a 100 MW / 200 MWh battery at three ERCOT hubs across 2024–25. It accounts for efficiency, cycling wear, and real-time deviations from hourly day-ahead positions.
+**A 100 MW / 200 MWh battery trading ERCOT hub prices made $41,000–$49,000 per MW-year in a 2024–25 backtest, about 39% of what perfect foresight would have earned.** The best policy replans every hour in real time and also holds a day-ahead position. That day-ahead position behaves like selling insurance: it earns a little on most days and loses a lot on a few.
 
-**The day-ahead position added $3,856–$4,283 per MW-year to the same real-time dispatch.** Excluding the five largest daily gains at each hub reduced that advantage to $9–$626 per MW-year. At West, the combined policy also lost $190,564 on a single day when it ran out of energy before a price spike and had to buy back its day-ahead commitment.
+The backtest uses public ERCOT settlement prices for the Houston, North and West hubs on all 731 days of 2024–25. It counts 90% round-trip efficiency, $5/MWh cycling wear, and the cost of buying back day-ahead sales in real time. Every forecast uses only data available at decision time, and tests check that changing future prices never changes an earlier decision.
+
+**What the day-ahead position adds.** Real-time-only and day-ahead + real-time move the battery identically, so their difference is the day-ahead position alone. It added $3,856–$4,283 per MW-year and made money on 63–64% of days, about +$16 per MW on a typical day. Its five worst days lost more ($9,000–$10,100 per MW) than its five best days made ($7,300–$7,800). Without the five best days the edge nearly disappears ($9–$626 per MW-year). Without the five worst days it doubles ($8,800–$9,000). The worst day at every hub was August 20, 2024, when real-time prices spiked in the evening above the price the battery had sold at day-ahead. At West, the combined policy lost $190,564 on January 15, 2025 after emptying the battery before a morning spike it had sold day-ahead.
+
+![Daily P&L of the day-ahead position, sorted from worst to best day](docs/da-leg-days.png)
 
 | Net energy P&L per MW-year | Houston | North | West |
 | --- | ---: | ---: | ---: |

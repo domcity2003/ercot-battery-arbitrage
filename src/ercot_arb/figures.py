@@ -49,6 +49,42 @@ def cumulative_pnl(ledger: pd.DataFrame, output: Path) -> None:
     plt.close(fig)
 
 
+def spread_leg(ledger: pd.DataFrame, output: Path) -> pd.DataFrame:
+    """Plot the daily P&L of the DA position alone: DA + RT minus RT-only.
+
+    Both strategies share the same physical dispatch and wear, so the difference is
+    the hourly DA position settled at the DA minus RT spread.
+    """
+    rows = ledger.loc[ledger.strategy.isin(["forecast_da_rt", "rt_only"])]
+    daily = rows.groupby(["hub", "market_date", "strategy"])["net_pnl"].sum().unstack("strategy")
+    leg = (daily.forecast_da_rt - daily.rt_only) / 100
+    hubs = sorted(leg.index.get_level_values("hub").unique())
+    fig, axes = plt.subplots(
+        1, len(hubs), figsize=(11.5, 3.4), sharey=True, squeeze=False, layout="constrained"
+    )
+    for ax, hub in zip(axes[0], hubs, strict=True):
+        values = np.sort(leg.loc[hub].to_numpy())
+        rank = np.arange(1, len(values) + 1) / len(values) * 100
+        colors = np.where(values >= 0, "#00826c", "#bc5025")
+        ax.bar(rank, values, width=100 / len(values), color=colors, linewidth=0)
+        ax.axhline(0, color="#b9b9b9", linewidth=0.8)
+        ax.set_title(hub.removeprefix("HB_").title(), loc="left", fontweight="bold")
+        ax.set_xlabel("Days, sorted from worst to best (%)")
+        ax.yaxis.set_major_formatter(StrMethodFormatter("${x:,.0f}"))
+        ax.annotate(
+            f"worst {values[0]:,.0f}\nmedian {np.median(values):+,.0f}\nbest {values[-1]:+,.0f}",
+            xy=(0.04, 0.95),
+            xycoords="axes fraction",
+            va="top",
+            fontsize=8,
+        )
+        _style(ax)
+    axes[0, 0].set_ylabel("DA position P&L per MW-day")
+    fig.savefig(output, dpi=155)
+    plt.close(fig)
+    return leg.rename("da_leg_pnl_per_mw").reset_index()
+
+
 def recourse_cases(
     ledger: pd.DataFrame,
     hub: str,
@@ -106,6 +142,7 @@ def main() -> None:
     ledger = pd.read_csv(args.ledger, parse_dates=["market_date", "timestamp_utc"])
     args.output_dir.mkdir(parents=True, exist_ok=True)
     cumulative_pnl(ledger, args.output_dir / "cumulative-pnl.png")
+    spread_leg(ledger, args.output_dir / "da-leg-days.png")
     best, worst = recourse_cases(ledger, args.hub, args.output_dir / "recourse-days.png")
     print(f"{args.hub} largest gain and loss from recourse: {best:%Y-%m-%d}, {worst:%Y-%m-%d}")
 

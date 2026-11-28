@@ -48,6 +48,8 @@ def test_benchmarks_pairs_and_events(tmp_path):
     pair = result["comparisons"].set_index("comparison").loc["forecast_da_rt minus rt_only"]
     assert pair.incremental_pnl == pytest.approx(0.7)
     assert pair.matched_days == 2
+    assert pair.worst_day == pytest.approx(0.2)
+    assert pair.best_day == pytest.approx(0.5)
     assert len(result["events"]) == 10
     assert (tmp_path / "report_daily.csv").exists()
     assert "Matched daily comparisons" in (tmp_path / "report.md").read_text(encoding="utf-8")

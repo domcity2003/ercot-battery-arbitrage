@@ -333,16 +333,16 @@ These totals describe fixed windows of local delivery dates.
 
 ## Matched daily comparisons
 
-Differences sum matched local delivery dates. Combined dispatch minus RT-only isolates the DA commitment contribution when physical dispatch is identical. Ex-top-five excludes the five largest gains in each paired comparison.
+Differences sum matched local delivery dates. Combined dispatch minus RT-only isolates the DA commitment contribution when physical dispatch is identical. Ex-top-five excludes the five largest gains and ex-bottom-five the five largest losses in each paired comparison. Negative skew means rare large losses.
 
-| hub | comparison | matched_days | incremental_pnl | positive_day_share | ex_top_five_incremental_pnl |
-| --- | --- | --- | --- | --- | --- |
-| HB_HOUSTON | forecast_da_rt minus forecast_da | 731 | 9,918.24 | 0.67 | 5,778.79 |
-| HB_NORTH | forecast_da_rt minus forecast_da | 731 | 9,681.01 | 0.66 | 5,513.38 |
-| HB_WEST | forecast_da_rt minus forecast_da | 731 | 12,193.17 | 0.71 | 8,139.01 |
-| HB_HOUSTON | forecast_da_rt minus rt_only | 731 | 8,565.99 | 0.63 | 1,252.24 |
-| HB_NORTH | forecast_da_rt minus rt_only | 731 | 7,712.74 | 0.64 | 17.71 |
-| HB_WEST | forecast_da_rt minus rt_only | 731 | 8,350.14 | 0.64 | 528.72 |
+| hub | comparison | matched_days | incremental_pnl | positive_day_share | ex_top_five_incremental_pnl | ex_bottom_five_incremental_pnl | median_day | worst_day | best_day | skew |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HB_HOUSTON | forecast_da_rt minus forecast_da | 731 | 9,918.24 | 0.67 | 5,778.79 | 12,422.17 | 3.98 | -1,030.84 | 2,107.15 | 9.59 |
+| HB_NORTH | forecast_da_rt minus forecast_da | 731 | 9,681.01 | 0.66 | 5,513.38 | 12,454.34 | 5.19 | -973.69 | 2,468.03 | 12.54 |
+| HB_WEST | forecast_da_rt minus forecast_da | 731 | 12,193.17 | 0.71 | 8,139.01 | 16,763.97 | 8.52 | -1,991.12 | 2,573.96 | 3.37 |
+| HB_HOUSTON | forecast_da_rt minus rt_only | 731 | 8,565.99 | 0.63 | 1,252.24 | 17,614.67 | 15.41 | -3,691.36 | 2,207.21 | -4.02 |
+| HB_NORTH | forecast_da_rt minus rt_only | 731 | 7,712.74 | 0.64 | 17.71 | 17,832.81 | 16.54 | -3,656.72 | 2,244.59 | -3.79 |
+| HB_WEST | forecast_da_rt minus rt_only | 731 | 8,350.14 | 0.64 | 528.72 | 18,058.83 | 16.23 | -3,621.46 | 2,253.90 | -3.40 |
 
 ## Recourse-day attribution
 

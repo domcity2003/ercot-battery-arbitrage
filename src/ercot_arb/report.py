@@ -136,6 +136,14 @@ def summarize_ledger(ledger: pd.DataFrame, capacity_mw: float = 100.0) -> dict[s
                 incremental_pnl=("difference", "sum"),
                 positive_day_share=("difference", lambda x: (x > 0).mean()),
                 ex_top_five_incremental_pnl=("difference", lambda x: x.sum() - x.nlargest(5).sum()),
+                ex_bottom_five_incremental_pnl=(
+                    "difference",
+                    lambda x: x.sum() - x.nsmallest(5).sum(),
+                ),
+                median_day=("difference", "median"),
+                worst_day=("difference", "min"),
+                best_day=("difference", "max"),
+                skew=("difference", "skew"),
             )
             summary.insert(1, "comparison", f"{left} minus {right}")
             comparisons.append(summary)
@@ -150,6 +158,11 @@ def summarize_ledger(ledger: pd.DataFrame, capacity_mw: float = 100.0) -> dict[s
                 "incremental_pnl",
                 "positive_day_share",
                 "ex_top_five_incremental_pnl",
+                "ex_bottom_five_incremental_pnl",
+                "median_day",
+                "worst_day",
+                "best_day",
+                "skew",
             ]
         )
     )
@@ -232,7 +245,8 @@ def write_report(
             "Matched daily comparisons",
             "Differences sum matched local delivery dates. Combined dispatch minus RT-only "
             "isolates the DA commitment contribution when physical dispatch is identical. "
-            "Ex-top-five excludes the five largest gains in each paired comparison.",
+            "Ex-top-five excludes the five largest gains and ex-bottom-five the five largest "
+            "losses in each paired comparison. Negative skew means rare large losses.",
             "comparisons",
         ),
         (
