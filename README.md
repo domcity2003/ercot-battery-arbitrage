@@ -27,6 +27,44 @@ On **Quarter-hour settlement**, start with **West**, **2024-08-20**, and **Day-a
 
 [See the Power BI interval settlement page](power-bi/previews/Quarter-hour%20settlement.png). After reproducing the historical ledger and report below, run `uv run --locked python -m ercot_arb.power_bi` to rebuild the embedded snapshot. The exporter checks the selected interval cash against the daily results before writing the Power BI model.
 
+## Daily P&L risk
+
+At West, the combined policy still earned **$22.90/MW** at the 5th percentile, but averaged a **$91.84/MW loss** over its worst 5% of days. Real-time only lost **$10.21/MW** on average in its own worst 5%, with a lower median daily P&L.
+
+The historical distributions use all 731 local delivery days for each policy and hub. P&L includes both settlements and cycling wear. Figures are USD per MW of battery power capacity. VaR is the negative of the interpolated 5th-percentile P&L. Expected shortfall is the negative mean of the worst 5%, using a fractional weight for the boundary day. Negative VaR or expected shortfall means the corresponding result is a gain. These estimates describe the 2024–25 backtest sample.
+
+| Hub | Policy | P05 | Median | P95 | 95% VaR | 95% expected shortfall |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Houston | Optimized day-ahead | $8.47 | $54.86 | $246.24 | -$8.47 | $2.03 |
+| Houston | Day-ahead + real-time | $9.41 | $66.23 | $291.62 | -$9.41 | $53.93 |
+| Houston | Ranked day-ahead | $7.85 | $53.97 | $241.47 | -$7.85 | $3.89 |
+| Houston | Real-time only | -$0.56 | $51.23 | $239.40 | $0.56 | $11.20 |
+| North | Optimized day-ahead | $9.68 | $59.01 | $276.39 | -$9.68 | $0.34 |
+| North | Day-ahead + real-time | $12.81 | $71.16 | $305.17 | -$12.81 | $54.69 |
+| North | Ranked day-ahead | $5.85 | $58.21 | $277.90 | -$5.85 | $4.19 |
+| North | Real-time only | -$1.05 | $53.98 | $264.09 | $1.05 | $13.31 |
+| West | Optimized day-ahead | $14.28 | $69.57 | $309.53 | -$14.28 | -$2.47 |
+| West | Day-ahead + real-time | $22.90 | $84.84 | $335.47 | -$22.90 | $91.84 |
+| West | Ranked day-ahead | $13.76 | $69.33 | $309.53 | -$13.76 | -$1.22 |
+| West | Real-time only | -$0.02 | $71.10 | $323.45 | $0.02 | $10.21 |
+
+![Daily P&L histograms for four trading policies across Houston, North and West, with a logarithmic day count and the fifth percentile marked](docs/daily-pnl-distributions.png)
+
+After generating the replay ledger, run the following command to build the DuckDB database and reproduce the table and histograms.
+
+```console
+uv run --locked --group research python -m ercot_arb.risk
+```
+
+The database is `outputs/settlement.duckdb`. Its `interval_ledger` table keeps the full interval replay, including the perfect-foresight benchmarks. The `daily_pnl` view rolls up cash by hub, policy and local delivery date. CSV and Markdown outputs go in `outputs/risk/`. The desk queries use USD for the entire modeled battery.
+
+- [Worst delivery days by policy and hub](src/ercot_arb/sql/worst_days.sql)
+- [Monthly net P&L](src/ercot_arb/sql/monthly_pnl.sql)
+- [Day-ahead cash, real-time cash and wear](src/ercot_arb/sql/settlement_contribution.sql)
+- [Daily VaR and expected shortfall](src/ercot_arb/sql/daily_risk.sql)
+
+The input is the same replay of [public ERCOT settlement prices](docs/method.md) used for the annual results. ERCOT's terms allow public market data in compilations, charts and analyses. [ERCOT Terms of Use, section 5](https://www.ercot.com/help/terms).
+
 ## Run it
 
 With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, the synthetic day runs offline after dependency setup. It uses the same dispatch and accounting code as the historical experiment. Expect 100 quarter-hours and seven strategy and benchmark rows for the 25-hour fall-back day.

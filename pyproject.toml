@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "An auditable ERCOT two-settlement battery dispatch backtest"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "duckdb>=1.4,<2",
     "numpy>=2.2,<3",
     "openpyxl>=3.1,<4",
     "pandas>=2.2,<3",
