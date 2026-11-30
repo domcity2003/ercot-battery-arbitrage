@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "de6dae1fec92403f0007",
+  "position": {
+    "x": 24,
+    "y": 210,
+    "width": 1232,
+    "height": 110,
+    "z": 7000,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily replay"
+                    }
+                  },
+                  "Property": "Net P&L per MW"
+                }
+              },
+              "queryRef": "Daily replay.Net P&L per MW",
+              "nativeQueryRef": "Net P&L per MW",
+              "displayName": "Net P&L per MW"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily replay"
+                    }
+                  },
+                  "Property": "Day-ahead leg per MW"
+                }
+              },
+              "queryRef": "Daily replay.Day-ahead leg per MW",
+              "nativeQueryRef": "Day-ahead leg per MW",
+              "displayName": "Day-ahead leg per MW"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily replay"
+                    }
+                  },
+                  "Property": "Days"
+                }
+              },
+              "queryRef": "Daily replay.Days",
+              "nativeQueryRef": "Days",
+              "displayName": "Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily replay"
+                    }
+                  },
+                  "Property": "Negative days"
+                }
+              },
+              "queryRef": "Daily replay.Negative days",
+              "nativeQueryRef": "Negative days",
+              "displayName": "Negative days"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1f315b'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

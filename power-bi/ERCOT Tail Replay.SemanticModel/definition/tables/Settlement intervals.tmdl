@@ -1,0 +1,103 @@
+table 'Settlement intervals'
+
+	measure 'DA price' = IF(HASONEVALUE('Settlement intervals'[hub]) && HASONEVALUE('Settlement intervals'[strategy]) && HASONEVALUE('Settlement intervals'[market_date]), AVERAGE('Settlement intervals'[da_price]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'RT price' = IF(HASONEVALUE('Settlement intervals'[hub]) && HASONEVALUE('Settlement intervals'[strategy]) && HASONEVALUE('Settlement intervals'[market_date]), AVERAGE('Settlement intervals'[rt_price]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'DA settlement' = IF(HASONEVALUE('Settlement intervals'[hub]) && HASONEVALUE('Settlement intervals'[strategy]) && HASONEVALUE('Settlement intervals'[market_date]), SUM('Settlement intervals'[da_cash]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'RT settlement' = IF(HASONEVALUE('Settlement intervals'[hub]) && HASONEVALUE('Settlement intervals'[strategy]) && HASONEVALUE('Settlement intervals'[market_date]), SUM('Settlement intervals'[rt_cash]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Cycling wear' = IF(HASONEVALUE('Settlement intervals'[hub]) && HASONEVALUE('Settlement intervals'[strategy]) && HASONEVALUE('Settlement intervals'[market_date]), SUM('Settlement intervals'[wear]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Net P&L' = IF(HASONEVALUE('Settlement intervals'[hub]) && HASONEVALUE('Settlement intervals'[strategy]) && HASONEVALUE('Settlement intervals'[market_date]), SUM('Settlement intervals'[net_pnl]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	column 'hub'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hub
+
+	column 'market_date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: market_date
+
+	column 'strategy'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: strategy
+
+	column 'timestamp_utc'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: timestamp_utc
+		formatString: "yyyy-mm-dd hh:mm"
+
+	column 'da_price'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: da_price
+
+	column 'rt_price'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: rt_price
+
+	column 'da_mw'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: da_mw
+		formatString: "0.0"
+
+	column 'actual_mw'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: actual_mw
+		formatString: "0.0"
+
+	column 'soc_mwh'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: soc_mwh
+		formatString: "0.0"
+
+	column 'da_cash'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: da_cash
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	column 'rt_cash'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: rt_cash
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	column 'wear'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: wear
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	column 'net_pnl'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: net_pnl
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	partition 'Settlement intervals' = m
+		mode: import
+		source =
+				let
+				    Content = Binary.Decompress(Binary.FromText(IntervalSnapshot, BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Csv.Document(Content, [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Fields = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Fields, {{"hub", type text}, {"market_date", type text}, {"strategy", type text}, {"timestamp_utc", type datetime}, {"da_price", type number}, {"rt_price", type number}, {"da_mw", type number}, {"actual_mw", type number}, {"soc_mwh", type number}, {"da_cash", type number}, {"rt_cash", type number}, {"wear", type number}, {"net_pnl", type number}}, "en-US")
+				in
+				    Typed

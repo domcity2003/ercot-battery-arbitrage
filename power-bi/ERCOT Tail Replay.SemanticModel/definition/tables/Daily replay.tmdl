@@ -1,0 +1,70 @@
+table 'Daily replay'
+
+	measure 'Net P&L per MW' = IF(HASONEVALUE('Daily replay'[hub]) && HASONEVALUE('Daily replay'[strategy]), SUM('Daily replay'[net_pnl]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Day-ahead leg per MW' = IF(HASONEVALUE('Daily replay'[hub]) && HASONEVALUE('Daily replay'[strategy]), SUM('Daily replay'[da_leg_delta]))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Days' = DISTINCTCOUNT('Daily replay'[market_date])
+		formatString: "#,0"
+
+	measure 'Negative days' = IF(HASONEVALUE('Daily replay'[hub]) && HASONEVALUE('Daily replay'[strategy]), COUNTROWS(FILTER('Daily replay', 'Daily replay'[net_pnl] < 0)))
+		formatString: "#,0"
+
+	column 'hub'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hub
+
+	column 'market_date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: market_date
+		formatString: "yyyy-mm-dd"
+
+	column 'strategy'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: strategy
+
+	column 'da_cash'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: da_cash
+
+	column 'rt_cash'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: rt_cash
+
+	column 'wear'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: wear
+
+	column 'net_pnl'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: net_pnl
+
+	column 'da_leg_delta'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: da_leg_delta
+
+	column 'trace_available'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: trace_available
+
+	partition 'Daily replay' = m
+		mode: import
+		source =
+				let
+				    Content = Binary.Decompress(Binary.FromText(DailySnapshot, BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Csv.Document(Content, [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Fields = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Fields, {{"hub", type text}, {"market_date", type datetime}, {"strategy", type text}, {"da_cash", type number}, {"rt_cash", type number}, {"wear", type number}, {"net_pnl", type number}, {"da_leg_delta", type number}, {"trace_available", type text}}, "en-US")
+				in
+				    Typed

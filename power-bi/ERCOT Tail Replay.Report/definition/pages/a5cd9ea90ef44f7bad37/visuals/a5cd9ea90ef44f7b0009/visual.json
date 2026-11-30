@@ -1,0 +1,410 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a5cd9ea90ef44f7b0009",
+  "position": {
+    "x": 24,
+    "y": 520,
+    "width": 1232,
+    "height": 146,
+    "z": 9000,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "timestamp_utc"
+                }
+              },
+              "queryRef": "Settlement intervals.timestamp_utc",
+              "nativeQueryRef": "timestamp_utc",
+              "displayName": "Interval start UTC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "da_mw"
+                }
+              },
+              "queryRef": "Settlement intervals.da_mw",
+              "nativeQueryRef": "da_mw",
+              "displayName": "DA MW"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "actual_mw"
+                }
+              },
+              "queryRef": "Settlement intervals.actual_mw",
+              "nativeQueryRef": "actual_mw",
+              "displayName": "Actual MW"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "soc_mwh"
+                }
+              },
+              "queryRef": "Settlement intervals.soc_mwh",
+              "nativeQueryRef": "soc_mwh",
+              "displayName": "Stored MWh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "DA price"
+                }
+              },
+              "queryRef": "Settlement intervals.DA price",
+              "nativeQueryRef": "DA price",
+              "displayName": "DA price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "RT price"
+                }
+              },
+              "queryRef": "Settlement intervals.RT price",
+              "nativeQueryRef": "RT price",
+              "displayName": "RT price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "da_cash"
+                }
+              },
+              "queryRef": "Settlement intervals.da_cash",
+              "nativeQueryRef": "da_cash",
+              "displayName": "DA cash"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "rt_cash"
+                }
+              },
+              "queryRef": "Settlement intervals.rt_cash",
+              "nativeQueryRef": "rt_cash",
+              "displayName": "RT cash"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "wear"
+                }
+              },
+              "queryRef": "Settlement intervals.wear",
+              "nativeQueryRef": "wear",
+              "displayName": "Wear"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Settlement intervals"
+                    }
+                  },
+                  "Property": "net_pnl"
+                }
+              },
+              "queryRef": "Settlement intervals.net_pnl",
+              "nativeQueryRef": "net_pnl",
+              "displayName": "Net P&L"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Settlement intervals"
+                  }
+                },
+                "Property": "RT price"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.timestamp_utc"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.da_mw"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.actual_mw"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.soc_mwh"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.DA price"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.RT price"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "117D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.da_cash"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.rt_cash"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "105D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.wear"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Settlement intervals.net_pnl"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Highest real-time price first'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

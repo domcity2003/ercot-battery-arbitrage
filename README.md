@@ -19,6 +19,14 @@ The backtest uses public ERCOT settlement prices for the Houston, North and West
 
 The combined policy captured 38–39% of its perfect-information benchmark. The replay assumes full day-ahead awards, price-taking real-time settlement, and a publication delay for archive prices. The [research note](docs/research.md) follows two trades and reports how the result changes with a longer delay. The [method](docs/method.md) specifies the decision clocks, constraints and settlement equations.
 
+## Trace the day-ahead downside in Power BI
+
+Clone the repo or download and extract its ZIP. Open [the Power BI project](power-bi/ERCOT%20Tail%20Replay.pbip) in free Power BI Desktop on Windows and select **Refresh now** to load the embedded snapshot. **Daily P&L** covers all 731 delivery dates for four policies at three hubs. Set **Has interval trace** to **Yes** to find the five best and five worst days for the incremental day-ahead position at each hub.
+
+On **Quarter-hour settlement**, start with **West**, **2024-08-20**, and **Day-ahead + real-time**. Compare the two settlement prices, scheduled and actual MW, stored energy, and cash flows. Switch to **Real-time only**. The modeled battery earned **$105,800.88** with the day-ahead position and **$467,946.51** without it, a **$362,145.63** difference with the same physical dispatch. Daily results use USD per MW of capacity. Interval cash uses USD for the modeled 100 MW battery.
+
+[See the Power BI interval settlement page](power-bi/previews/Quarter-hour%20settlement.png). After reproducing the historical ledger and report below, run `uv run --locked python -m ercot_arb.power_bi` to rebuild the embedded snapshot. The exporter checks the selected interval cash against the daily results before writing the Power BI model.
+
 ## Run it
 
 With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, the synthetic day runs offline after dependency setup. It uses the same dispatch and accounting code as the historical experiment. Expect 100 quarter-hours and seven strategy and benchmark rows for the 25-hour fall-back day.

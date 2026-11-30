@@ -1,0 +1,9 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+ref table 'Daily replay'
+ref table 'Settlement intervals'
+ref expression DailySnapshot
+ref expression IntervalSnapshot

@@ -6,3 +6,5 @@ __pycache__/
 *.egg-info/
 /data/
 /outputs/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
